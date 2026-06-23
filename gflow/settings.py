@@ -1,6 +1,13 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+import sentry_sdk
+
+sentry_sdk.init(
+    dsn="https://d5e9b286604d216ea3c4ae1e01bad55e@o4511613918576640.ingest.de.sentry.io/4511613932273744",
+    send_default_pii=True,
+    traces_sample_rate=1.0,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
